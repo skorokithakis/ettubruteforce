@@ -1,0 +1,6 @@
+# GitHub Pages publishes every file in the repository. AGENTS.md is for
+# contributors, not visitors, so keep it off the site. A .nojekyll file would not
+# do this: it turns off Jekyll, and GitHub Pages then serves AGENTS.md as a raw
+# file.
+exclude:
+  - AGENTS.md
