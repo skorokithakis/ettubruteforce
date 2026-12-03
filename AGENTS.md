@@ -2,7 +2,7 @@
 
 ## What this is
 
-A joke website, live at https://ettubruteforce.org. It is a parody of an urgent
+A joke website, live at https://www.ettubruteforce.org. It is a parody of an urgent
 government security advisory, and it announces that the Caesar cipher is broken.
 
 The Caesar cipher has been broken for about 1,200 years. That is the joke: the page
@@ -69,7 +69,11 @@ actions, and frequently asked questions. It adds a working exploit.
 
 - GitHub Pages serves the `main` branch from the root directory. A push to `main`
   publishes the site.
-- `CNAME` holds the custom domain. Do not delete it.
+- `CNAME` holds the custom domain, `www.ettubruteforce.org`. Do not delete it. The
+  `www` name is the canonical address, and GitHub Pages redirects the apex domain to it.
+  GitHub writes to this file itself when the custom domain changes in the repository
+  settings, so fetch before you push.
+- `_config.yml` keeps `AGENTS.md` off the published site.
 - DNS is in Cloudflare. The apex and `www` records are CNAME records to the GitHub Pages
   host, and both are DNS only (not proxied). GitHub gets its own certificate through an
   HTTP check, and the Cloudflare proxy can block that check.
