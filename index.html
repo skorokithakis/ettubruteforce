@@ -3,9 +3,900 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Advisory pending</title>
+    <title>Urgent advisory: the Caesar cipher is broken</title>
+    <meta name="description" content="No Such Agency advises an immediate transition to post-Caesar cryptography. Technical details are withheld. A working exploit is included.">
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fbf9f4;
+        --ink: #201e1a;
+        --muted: #5c564c;
+        --rule: #c9c1b1;
+        --urgent: #8a1c1c;
+        --urgent-ink: #fff8f0;
+        --panel: #f2ede2;
+        --green: #2f5d3a;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --serif: Georgia, "Times New Roman", Times, serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: #d9d3c7;
+      }
+
+      body {
+        margin: 0;
+        background: #d9d3c7;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 1rem;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+      }
+
+      .page {
+        max-width: 44rem;
+        margin: 0 auto;
+        min-height: 100vh;
+        background: var(--paper);
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 6%);
+      }
+
+      .page-body {
+        padding: 0 clamp(1rem, 4.5vw, 2.75rem) 2.5rem;
+      }
+
+      .marking {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        padding: 0.55rem clamp(1rem, 4.5vw, 2.75rem);
+        background: var(--urgent);
+        color: var(--urgent-ink);
+        font-family: var(--sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .document-header {
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(0.9rem, 4vw, 1.5rem);
+        padding: 1.6rem 0 1.2rem;
+        border-bottom: 3px double var(--rule);
+      }
+
+      .emblem {
+        flex: 0 0 auto;
+        width: 4.5rem;
+        height: 4.5rem;
+        color: var(--urgent);
+      }
+
+      .document-heading {
+        flex: 1 1 12rem;
+        min-width: 0;
+      }
+
+      .agency {
+        margin: 0;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0.3rem 0 0.6rem;
+        font-size: clamp(1.5rem, 6vw, 2.1rem);
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+
+      .document-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.9rem;
+        margin: 0;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.75rem;
+      }
+
+      .document-meta span {
+        white-space: nowrap;
+      }
+
+      .document-meta strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      section {
+        padding-top: 1.9rem;
+      }
+
+      h2 {
+        margin: 0 0 0.75rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid var(--rule);
+        font-size: 1.15rem;
+        line-height: 1.3;
+      }
+
+      h3 {
+        margin: 1.4rem 0 0.5rem;
+        font-size: 1rem;
+      }
+
+      p {
+        margin: 0 0 0.9rem;
+      }
+
+      a {
+        color: #6b3b0f;
+      }
+
+      sup {
+        font-size: 0.7em;
+        line-height: 0;
+      }
+
+      blockquote {
+        margin: 1.1rem 0;
+        padding: 0.1rem 0 0.1rem 1rem;
+        border-left: 3px solid var(--rule);
+        color: #3f3a32;
+        font-style: italic;
+      }
+
+      blockquote p {
+        margin: 0;
+      }
+
+      blockquote p + p {
+        margin-top: 0.5rem;
+      }
+
+      .summary {
+        margin-top: 1.6rem;
+        padding: 1.1rem 1.15rem;
+        border: 1px solid var(--rule);
+        border-left: 0.3rem solid var(--urgent);
+        background: var(--panel);
+      }
+
+      .summary h2 {
+        margin: 0 0 0.4rem;
+        padding-bottom: 0;
+        border-bottom: 0;
+        color: var(--urgent);
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .summary p {
+        margin-bottom: 0.6rem;
+      }
+
+      .summary p:last-child {
+        margin-bottom: 0;
+      }
+
+      .counter-lead {
+        font-size: 0.9rem;
+      }
+
+      .counter {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.5rem 0.4rem;
+        margin: 0.8rem 0 0.7rem;
+      }
+
+      .counter-unit {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .counter-value {
+        font-family: var(--sans);
+        font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .counter-label {
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.55rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .counter-fallback {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .footnotes {
+        margin: 1.4rem 0 0;
+        padding: 1rem 0 0 1.2rem;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .footnotes-heading {
+        margin: 1.4rem 0 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .footnotes-heading + .footnotes {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .footnotes li {
+        margin-bottom: 0.35rem;
+      }
+
+      .footnotes li:last-child {
+        margin-bottom: 0;
+      }
+
+      .commentary {
+        margin-top: 2.2rem;
+        padding: 1.2rem 1.2rem 1.3rem;
+        border: 1px solid var(--rule);
+        border-top: 4px solid var(--green);
+        background: #fffdf7;
+        font-family: var(--sans);
+      }
+
+      .commentary h2 {
+        margin-bottom: 0.2rem;
+        padding-bottom: 0;
+        border-bottom: 0;
+        font-size: 1.25rem;
+      }
+
+      .commentary .byline {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .commentary p {
+        font-size: 0.95rem;
+      }
+
+      .commentary blockquote {
+        padding: 0.75rem 1rem;
+        border-left-color: var(--green);
+        background: #f2efe6;
+        font-family: var(--serif);
+      }
+
+      .demo {
+        margin-top: 2.2rem;
+        padding: 1.2rem;
+        border: 1px solid var(--rule);
+        background: #f7f3ea;
+      }
+
+      .demo h2 {
+        margin-bottom: 0.4rem;
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .demo-intro {
+        font-size: 0.92rem;
+      }
+
+      .demo label {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 7.5rem;
+        padding: 0.6rem 0.65rem;
+        border: 1px solid var(--rule);
+        background: #fffefb;
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        line-height: 1.5;
+        resize: vertical;
+      }
+
+      textarea:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #7a5a16;
+        outline-offset: 2px;
+      }
+
+      button {
+        margin-top: 0.8rem;
+        padding: 0.6rem 1.1rem;
+        border: 0;
+        background: var(--urgent);
+        color: var(--urgent-ink);
+        font-family: var(--sans);
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #6f1616;
+      }
+
+      .timing {
+        margin: 0.8rem 0 0;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.82rem;
+      }
+
+      .results-heading {
+        margin: 1.3rem 0 0.5rem;
+        padding: 0;
+        border: 0;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .results {
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--rule);
+        list-style: none;
+      }
+
+      .result {
+        padding: 0.55rem 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .result-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .result-shift {
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .result-badge {
+        padding: 0.12rem 0.4rem;
+        background: var(--green);
+        color: #fff;
+        font-family: var(--sans);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .result-text {
+        display: block;
+        margin-top: 0.1rem;
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .result-best {
+        padding-right: 0.4rem;
+        padding-left: 0.65rem;
+        box-shadow: inset 3px 0 0 var(--green);
+        background: #e8f0e3;
+      }
+
+      .faq {
+        margin: 0;
+      }
+
+      .faq dt {
+        margin-top: 0.9rem;
+        font-weight: 700;
+      }
+
+      .faq dt:first-child {
+        margin-top: 0;
+      }
+
+      .faq dd {
+        margin: 0.2rem 0 0;
+        color: #3f3a32;
+      }
+
+      .page-footer {
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: 0.75rem;
+      }
+
+      .page-footer p {
+        margin: 0;
+      }
+    </style>
   </head>
   <body>
-    <p>An urgent advisory is pending. We cannot say more at this time.</p>
+    <div class="page">
+      <div class="marking" role="note" aria-label="Handling marking">
+        <span>Unclassified // For immediate panic</span>
+        <span>Cipher security advisory</span>
+      </div>
+
+      <main class="page-body">
+        <header class="document-header">
+          <svg class="emblem" viewBox="0 0 96 96" role="img" aria-label="Invented emblem of a laurel wreath around a cipher wheel">
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M 42.8 77.5 A 30 30 0 0 1 18 48 A 30 30 0 0 1 37.7 19.8"/>
+              <path d="M 53.2 77.5 A 30 30 0 0 0 78 48 A 30 30 0 0 0 58.3 19.8"/>
+            </g>
+            <g fill="currentColor">
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(42.3 80.5) rotate(100)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(29.1 75) rotate(125)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(19.4 64.5) rotate(150)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(15.1 50.9) rotate(175)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(17 36.7) rotate(200)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(24.7 24.7) rotate(225)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(36.7 17) rotate(250)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(53.7 80.5) rotate(80)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(66.9 75) rotate(55)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(76.6 64.5) rotate(30)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(80.9 50.9) rotate(5)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(79 36.7) rotate(-20)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(71.3 24.7) rotate(-45)"/>
+              <path d="M0 -9 C 4 -4 4 4 0 9 C -4 4 -4 -4 0 -9 Z" transform="translate(59.3 17) rotate(-70)"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="48" cy="48" r="19"/>
+              <circle cx="48" cy="48" r="14.5" stroke-width="1.2" stroke-dasharray="1.4 3.4"/>
+            </g>
+            <text x="48" y="55.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="currentColor">C</text>
+          </svg>
+
+          <div class="document-heading">
+            <p class="agency">No Such Agency</p>
+            <h1>Immediate actions: push toward post-Caesar cryptography</h1>
+            <p class="document-meta">
+              <span><strong>Identifier</strong> CVE-0044-0315</span>
+              <span><strong>Name</strong> Et tu, Brute Force</span>
+              <span><strong>Issued</strong> 3 December 2026</span>
+              <span><strong>Severity</strong> X / X</span>
+            </p>
+          </div>
+        </header>
+
+        <section class="summary" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Summary</h2>
+          <p>No Such Agency advises owners, operators and vendors of all systems to immediately accelerate the transition to post-Caesar cryptography (PCC).</p>
+          <p>Organisations must prioritise the transition before outdated systems can be exploited. Some already have been.</p>
+          <p class="counter-lead">Time since the Caesar cipher was broken:</p>
+          <div class="counter" id="counter">
+            <p class="counter-fallback">The live counter requires JavaScript.</p>
+          </div>
+          <p>Counted from the year 850, roughly when al-Kindi wrote the attack down.</p>
+        </section>
+
+        <section aria-labelledby="advisory-heading">
+          <h2 id="advisory-heading">Advisory</h2>
+
+          <h3>What happened</h3>
+          <p>Frontier artificial intelligence companies have engaged with the Agency to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside existing concerns about people who can count to 25, presents a significant threat to systems protecting sensitive information.</p>
+          <p>Adversaries are already collecting encrypted information to decrypt once the capabilities become available. Collection began in 58 BC. The capabilities became available around 850.</p>
+          <p>In a joint statement, the Agency and its partners said:</p>
+          <blockquote>
+            <p>Our current assessment, in consultation with these technology companies, is that recent advances do not present an immediate and widespread threat.</p>
+          </blockquote>
+          <p>The threat is 1,176 years old, which rules out immediate. We could not find anyone who still uses the cipher, which rules out widespread.</p>
+
+          <h3>Affected systems</h3>
+          <ul>
+            <li>The Caesar cipher, all versions, all shifts.<sup><a href="#footnote-1" id="reference-1">1</a></sup></li>
+            <li>CAESAR-3 (shift of 3), as deployed by the vendor.</li>
+            <li>AUGUSTUS-1 (shift of 1), a later fork with a smaller key and the same problem.</li>
+            <li>Secret decoder rings, from cereal boxes or otherwise.</li>
+          </ul>
+
+          <h3>Guidance</h3>
+          <p>Record which cipher each system uses, particularly checking for shifts not approved by the Agency (e.g., 3, 1, any shift printed on the device, deprecated alphabets, pig Latin).</p>
+          <p>If needing a hybrid, configure CAESAR3VIGENERE768 according to the specification.</p>
+          <p>Verify the use of ROT13<sup><a href="#footnote-2" id="reference-2">2</a></sup> or Vigenère as the base cipher when updating infrastructure.</p>
+
+          <h3>Vendor response</h3>
+          <p>The vendor was notified through the appropriate channels. The vendor has not responded since 15 March 44 BC.</p>
+
+          <h3>Technical details</h3>
+          <p>Technical details are withheld to give defenders time to act. A working exploit is embedded further down this page.</p>
+
+          <h3 class="footnotes-heading">Footnotes</h3>
+          <ol class="footnotes">
+            <li id="footnote-1">There are 25 usable shifts. The 26th returns the message unchanged, which the Agency classifies as a performance mode.</li>
+            <li id="footnote-2">A shift of 1 may be required for legacy support in certain instances.</li>
+          </ol>
+        </section>
+
+        <section class="commentary" aria-labelledby="commentary-heading">
+          <h2 id="commentary-heading">What to make of the advisory</h2>
+          <p class="byline">Philippus Valsordus, 3 Dec 2026. Personal notes, not part of the advisory.</p>
+          <p>No Such Agency has just published an advisory recommending an "immediate transition to post-Caesar cryptography."</p>
+          <p>Frustratingly, the implications are hard to interpret. In this (hastily chiselled, sorry) post I'll try to help decipher them, which in this case takes 25 attempts at most.</p>
+          <p>The audience is mostly other cryptography engineers. For everyone else: as usual, make sure you can update your wax tablets.</p>
+          <p>The summary is:</p>
+          <ol>
+            <li>a shift of 3 is likely broken, or significantly weaker than we thought;</li>
+            <li>ROT13 and Vigenère might be fine as an interim solution, but attacks only get better, so they can only be a stopgap;</li>
+            <li>post-Caesar cryptography is doing fine and it's what we need to move to, much quicker than the 1,176 years we had planned.</li>
+          </ol>
+          <blockquote>
+            <p>Frontier artificial intelligence companies have engaged with the Agency to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use.</p>
+          </blockquote>
+          <p>The news is specifically something disclosed by AI companies. This, to me, says the attack is classical. Very classical.</p>
+          <blockquote>
+            <p>Record which cipher each system uses, particularly checking for shifts not approved by the Agency (e.g., 3, 1, any shift printed on the device, deprecated alphabets, pig Latin).</p>
+          </blockquote>
+          <p>This is the most telling bit. It's a list of bad things you need to inventory.</p>
+          <p><strong>They are explicitly calling out a shift of 3.</strong> They are <em>not</em> calling out ROT13.</p>
+          <p>ROT13 is a shift of 13, which is the same cipher with a bigger number. I read this as the Agency saying 13 might hold for a while longer. That tracks: 13 is more than 4 times 3.</p>
+          <p>(Don't be confused by "25 usable shifts." The vendor's alphabet had 23 letters, so the original deployment had 22 keys. It was worse than we thought, earlier than we thought.)</p>
+          <blockquote>
+            <p>If needing a hybrid, configure CAESAR3VIGENERE768 according to the specification.</p>
+          </blockquote>
+          <p>The Agency wants you off Caesar in such a rush that it's allowing a hybrid, against all its previous recommendations.</p>
+          <p>A Caesar shift on top of Vigenère is just Vigenère with a different key, so the hybrid costs nothing and adds nothing. I think this should lead to some retrospective, but we don't have time for that today.</p>
+          <blockquote>
+            <p>Our current assessment, in consultation with these technology companies, is that recent advances do not present an immediate and widespread threat.</p>
+          </blockquote>
+          <p>This one isn't meant for us. It's for the general public, and it says there's no need to panic buy papyrus (correct).</p>
+
+          <h3>Ok, so now what?</h3>
+          <p>Everywhere I have the authority, I'm discussing how to</p>
+          <ol>
+            <li>drop the shift of 3 ASAP;</li>
+            <li>require Vigenère for anything that matters, which is hard, because a message is secret only once nobody you've sent it to owns a decoder ring;</li>
+            <li>plan contingencies in case attacks on Vigenère materialise over the coming weeks and months. I'm told to keep an eye on 1863.</li>
+          </ol>
+          <p>In ore lupi.</p>
+        </section>
+
+        <section class="demo" aria-labelledby="demo-heading">
+          <h2 id="demo-heading">Proof of concept</h2>
+          <p class="demo-intro">Under the terms of coordinated disclosure, the Agency cannot describe the attack. It runs below, in your browser, on any ciphertext you paste.</p>
+          <label for="ciphertext">Ciphertext</label>
+          <textarea id="ciphertext" rows="5" spellcheck="false">Wkh glh lv fdvw. Zh furvv wkh ulyhu dw gdzq. Whoo qr rqh, dqg deryh doo gr qrw whoo wkh Vhqdwh.</textarea>
+          <button type="button" id="run-attack">Launch attack</button>
+          <p class="timing" id="attack-timing" aria-live="polite">The attack has not been launched.</p>
+          <noscript><p class="timing">The proof of concept requires JavaScript.</p></noscript>
+          <h3 class="results-heading">All 25 shifts</h3>
+          <p class="timing">The most probable plaintext is listed first. The other 24 are included for completeness.</p>
+          <ol class="results" id="results"></ol>
+        </section>
+
+        <section aria-labelledby="actions-heading">
+          <h2 id="actions-heading">What to do now</h2>
+          <ol>
+            <li>Stop using a shift of 3. If you can't stop today, stop using it for anything you'd mind a child reading.</li>
+            <li>Take inventory. Record every system that uses Caesar, including decoder rings and the note on the fridge.</li>
+            <li>Move to post-Caesar cryptography. Vigenère is the approved stopgap. People called it "the indecipherable cipher" for 300 years, and the Agency has every confidence in a name.</li>
+            <li>Do not apply ROT13 twice. Testing shows excellent performance and reduced confidentiality.</li>
+            <li>Rotate your keys. Rotating by 26 has been observed not to help.</li>
+            <li>Treat every message sent since 58 BC as read, and notify the recipients. Where a recipient died before the year 1, notification may be deferred.</li>
+            <li>Make sure you can update things.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Am I affected?</dt>
+            <dd>If you have owned a decoder ring, hidden a spoiler in ROT13 or conquered Gaul: yes.</dd>
+            <dt>How serious is it?</dt>
+            <dd>The Caesar cipher provides about 4.64 bits of security. Earlier guidance rounded up.</dd>
+            <dt>Is this a quantum attack?</dt>
+            <dd>No. The attack runs on classical hardware. Our assessment is that it also runs without hardware.</dd>
+            <dt>Who found it?</dt>
+            <dd>Anthropoid reported that its model, Claudius, recovered a plaintext in under 1 second and then asked if there was anything else it could help with. Al-Kindi described the method around 850, without the follow-up question.</dd>
+            <dt>Why is the advisory so vague?</dt>
+            <dd>Details are withheld to give defenders time to act. Defenders have had 1,176 years.</dd>
+            <dt>Should I buy gold bars?</dt>
+            <dd>The chief executive of Cloudflair advises against it, because they're heavy and awkward. He added that he holds no denarii at present.</dd>
+            <dt>Will banks be ok?</dt>
+            <dd>Banks that don't use the Caesar cipher will be ok.</dd>
+            <dt>Is this page serious?</dt>
+            <dd>No. Real advisories sometimes are, though. If one tells you to update, update.</dd>
+          </dl>
+        </section>
+
+        <footer class="page-footer">
+          <p>Satire. No Such Agency does not exist, as far as you know, and this page has no affiliation with any real agency, company or person. The Caesar cipher really is broken.</p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const MILLISECONDS_PER_DAY = 86400000;
+      const MILLISECONDS_PER_HOUR = 3600000;
+      const MILLISECONDS_PER_MINUTE = 60000;
+      const counterStartYear = 850;
+
+      const counter = document.getElementById("counter");
+
+      const counterValues = {};
+      const counterUnits = [
+        { label: "years", padTo: 0 },
+        { label: "days", padTo: 0 },
+        { label: "hours", padTo: 2 },
+        { label: "minutes", padTo: 2 },
+        { label: "seconds", padTo: 2 },
+      ];
+
+      function buildCounter() {
+        const fragment = document.createDocumentFragment();
+        for (const unit of counterUnits) {
+          const wrapper = document.createElement("div");
+          wrapper.className = "counter-unit";
+          const value = document.createElement("span");
+          value.className = "counter-value";
+          const label = document.createElement("span");
+          label.className = "counter-label";
+          label.textContent = unit.label;
+          wrapper.append(value, label);
+          fragment.append(wrapper);
+          counterValues[unit.label] = value;
+        }
+        counter.replaceChildren(fragment);
+      }
+
+      function updateCounter() {
+        const now = Date.now();
+        let years = new Date(now).getUTCFullYear() - counterStartYear;
+        let anniversary = Date.UTC(counterStartYear + years, 0, 1);
+        if (now < anniversary) {
+          years -= 1;
+          anniversary = Date.UTC(counterStartYear + years, 0, 1);
+        }
+
+        let remainder = now - anniversary;
+        const days = Math.floor(remainder / MILLISECONDS_PER_DAY);
+        remainder -= days * MILLISECONDS_PER_DAY;
+        const hours = Math.floor(remainder / MILLISECONDS_PER_HOUR);
+        remainder -= hours * MILLISECONDS_PER_HOUR;
+        const minutes = Math.floor(remainder / MILLISECONDS_PER_MINUTE);
+        remainder -= minutes * MILLISECONDS_PER_MINUTE;
+        const seconds = Math.floor(remainder / 1000);
+
+        const values = { years, days, hours, minutes, seconds };
+        for (const unit of counterUnits) {
+          counterValues[unit.label].textContent = String(values[unit.label]).padStart(unit.padTo, "0");
+        }
+      }
+
+      buildCounter();
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      // Percentages of each letter in ordinary English prose. Log-likelihood
+      // handles rare letters better than chi-squared on short samples. Letters
+      // run from a to z.
+      const englishLetterFrequencies = [
+        8.167, 1.492, 2.782, 4.253, 12.702, 2.228, 2.015, 6.094, 6.966, 0.153, 0.772,
+        4.025, 2.406, 6.749, 7.507, 1.929, 0.095, 5.987, 6.327, 9.056, 2.758, 0.978,
+        2.36, 0.15, 1.974, 0.074,
+      ];
+
+      // The most common English letter pairs, used as a second signal when a
+      // short text does not give the letter frequencies enough to work with.
+      const commonLetterPairs = new Set([
+        "th", "he", "in", "er", "an", "re", "on", "at", "en", "nd",
+        "ti", "es", "or", "te", "of", "ed", "is", "it", "al", "ar",
+        "st", "to", "nt", "ng", "se",
+      ]);
+
+      const ciphertextInput = document.getElementById("ciphertext");
+      const runButton = document.getElementById("run-attack");
+      const timing = document.getElementById("attack-timing");
+      const resultsList = document.getElementById("results");
+
+      function shiftLetter(character, shift) {
+        const code = character.charCodeAt(0);
+        if (code >= 65 && code <= 90) {
+          return String.fromCharCode(((code - 65 - shift + 26) % 26) + 65);
+        }
+        if (code >= 97 && code <= 122) {
+          return String.fromCharCode(((code - 97 - shift + 26) % 26) + 97);
+        }
+        return character;
+      }
+
+      function decrypt(ciphertext, shift) {
+        let plaintext = "";
+        for (const character of ciphertext) {
+          plaintext += shiftLetter(character, shift);
+        }
+        return plaintext;
+      }
+
+      function countCommonPairs(text) {
+        let count = 0;
+        let previous = "";
+        for (const character of text) {
+          const code = character.charCodeAt(0);
+          if (code >= 65 && code <= 90) {
+            const lower = String.fromCharCode(code + 32);
+            if (commonLetterPairs.has(previous + lower)) {
+              count += 1;
+            }
+            previous = lower;
+          } else if (code >= 97 && code <= 122) {
+            if (commonLetterPairs.has(previous + character)) {
+              count += 1;
+            }
+            previous = character;
+          } else {
+            // Pairs that span a space say nothing about English, so they are
+            // not counted.
+            previous = "";
+          }
+        }
+        return count;
+      }
+
+      function scorePlaintext(text) {
+        const counts = new Array(26).fill(0);
+        let totalLetters = 0;
+        for (const character of text) {
+          const code = character.charCodeAt(0);
+          if (code >= 65 && code <= 90) {
+            counts[code - 65] += 1;
+            totalLetters += 1;
+          } else if (code >= 97 && code <= 122) {
+            counts[code - 97] += 1;
+            totalLetters += 1;
+          }
+        }
+
+        if (totalLetters === 0) {
+          return { score: 0, totalLetters: 0 };
+        }
+
+        let score = 0;
+        for (let index = 0; index < 26; index += 1) {
+          score += counts[index] * Math.log(englishLetterFrequencies[index] / 100);
+        }
+        // Letter frequencies alone can favour the wrong shift on a short text,
+        // so common pairs add a second signal. Two points per pair settles
+        // those cases without outweighing the letters in longer texts.
+        score += 2 * countCommonPairs(text);
+        return { score, totalLetters };
+      }
+
+      function showResults(candidates, bestShift) {
+        const fragment = document.createDocumentFragment();
+        for (const candidate of candidates) {
+          const item = document.createElement("li");
+          item.className = "result";
+          if (candidate.shift === bestShift) {
+            item.classList.add("result-best");
+          }
+
+          const heading = document.createElement("span");
+          heading.className = "result-heading";
+          const shiftLabel = document.createElement("span");
+          shiftLabel.className = "result-shift";
+          shiftLabel.textContent = "Shift " + candidate.shift;
+          heading.append(shiftLabel);
+
+          if (candidate.shift === bestShift) {
+            const badge = document.createElement("span");
+            badge.className = "result-badge";
+            badge.textContent = "Most probable plaintext";
+            heading.append(badge);
+          }
+
+          const plaintext = document.createElement("span");
+          plaintext.className = "result-text";
+          plaintext.textContent = candidate.plaintext;
+
+          item.append(heading, plaintext);
+          fragment.append(item);
+        }
+        resultsList.replaceChildren(fragment);
+      }
+
+      function runAttack() {
+        const ciphertext = ciphertextInput.value;
+        const { totalLetters } = scorePlaintext(ciphertext);
+        if (totalLetters === 0) {
+          resultsList.replaceChildren();
+          timing.textContent = "There are no letters in the input, so there is nothing to break.";
+          return;
+        }
+
+        const startedAt = performance.now();
+        const candidates = [];
+        for (let shift = 1; shift <= 25; shift += 1) {
+          const plaintext = decrypt(ciphertext, shift);
+          candidates.push({
+            shift,
+            plaintext,
+            score: scorePlaintext(plaintext).score,
+          });
+        }
+        const elapsed = performance.now() - startedAt;
+
+        let bestShift = null;
+        let bestScore = -Infinity;
+        for (const candidate of candidates) {
+          if (candidate.score > bestScore) {
+            bestScore = candidate.score;
+            bestShift = candidate.shift;
+          }
+        }
+
+        // The recovered plaintext is the payoff of the page, so it goes first.
+        // In shift order it can sit 25 rows down, which is off screen on a phone.
+        candidates.sort((first, second) => (second.shift === bestShift) - (first.shift === bestShift));
+        showResults(candidates, bestShift);
+
+        // performance.now() can resolve to zero on short work, so report a
+        // bound instead of a measurement that reads as "no time at all".
+        const duration = elapsed < 1 ? "under 1 ms" : elapsed.toFixed(1) + " ms";
+        timing.textContent = "Key recovered: shift " + bestShift + ". Keys tried: 25 of 25. Time to break: " + duration + ".";
+      }
+
+      runButton.addEventListener("click", runAttack);
+    </script>
   </body>
 </html>
