@@ -35,7 +35,8 @@ actions, and frequently asked questions. It adds a working exploit.
   - "No Such Agency" is the agency. Never write its initials.
   - "Anthropoid" is the artificial intelligence company, and "Claudius" is its model.
   - "Cloudflair" is the network company.
-  - "Philippus Valsordus" writes the commentary. Keep him good-natured. The real post
+  - "Gaius Entropius" writes the commentary. The name and the sign-off must not echo the
+    real author; an earlier name was too close. Keep him good-natured. The real post
     is careful work, and the parody borrows its structure, not its author's reputation.
 - **Historical figures keep their real names**: Caesar, Augustus, al-Kindi.
 - **The facts about the cipher must be correct.** The audience is people who will check.
