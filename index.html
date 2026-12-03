@@ -513,8 +513,8 @@
             <p class="document-meta">
               <span><strong>Identifier</strong> CVE-0044-0315</span>
               <span><strong>Name</strong> Et tu, Brute Force</span>
-              <span><strong>Issued</strong> 3 December 2026</span>
-              <span><strong>Severity</strong> X / X</span>
+              <span><strong>Issued</strong> 3 December 2026 (late)</span>
+              <span title="Ten out of ten, in the vendor's notation."><strong>Severity</strong> X / X</span>
             </p>
           </div>
         </header>
@@ -525,9 +525,9 @@
           <p>Organisations must prioritise the transition before outdated systems can be exploited. Some already have been.</p>
           <p class="counter-lead">Time since the Caesar cipher was broken:</p>
           <div class="counter" id="counter">
-            <p class="counter-fallback">The live counter requires JavaScript.</p>
+            <p class="counter-fallback">The live counter requires JavaScript. The cipher is broken either way.</p>
           </div>
-          <p>Counted from the year 850, roughly when al-Kindi wrote the attack down.</p>
+          <p>Counted from the year 850, roughly when al-Kindi wrote the attack down. The seconds are exact. The year is not.</p>
         </section>
 
         <section aria-labelledby="advisory-heading">
@@ -540,11 +540,11 @@
           <blockquote>
             <p>Our current assessment, in consultation with these technology companies, is that recent advances do not present an immediate and widespread threat.</p>
           </blockquote>
-          <p>The threat is 1,176 years old, which rules out immediate. We could not find anyone who still uses the cipher, which rules out widespread.</p>
+          <p>The threat is 1,176 years old, which rules out immediate. We could not find anyone who still uses the cipher,<sup><a href="#footnote-1" id="reference-1">1</a></sup> which rules out widespread.</p>
 
           <h3>Affected systems</h3>
           <ul>
-            <li>The Caesar cipher, all versions, all shifts.<sup><a href="#footnote-1" id="reference-1">1</a></sup></li>
+            <li>The Caesar cipher, all versions, all shifts.<sup><a href="#footnote-2" id="reference-2">2</a></sup></li>
             <li>CAESAR-3 (shift of 3), as deployed by the vendor.</li>
             <li>AUGUSTUS-1 (shift of 1), a later fork with a smaller key and the same problem.</li>
             <li>Secret decoder rings, from cereal boxes or otherwise.</li>
@@ -553,18 +553,19 @@
           <h3>Guidance</h3>
           <p>Record which cipher each system uses, particularly checking for shifts not approved by the Agency (e.g., 3, 1, any shift printed on the device, deprecated alphabets, pig Latin).</p>
           <p>If needing a hybrid, configure CAESAR3VIGENERE768 according to the specification.</p>
-          <p>Verify the use of ROT13<sup><a href="#footnote-2" id="reference-2">2</a></sup> or Vigenère as the base cipher when updating infrastructure.</p>
+          <p>Verify the use of ROT13<sup><a href="#footnote-3" id="reference-3">3</a></sup> or Vigenère as the base cipher when updating infrastructure.</p>
 
           <h3>Vendor response</h3>
-          <p>The vendor was notified through the appropriate channels. The vendor has not responded since 15 March 44 BC.</p>
+          <p>The vendor was notified through the appropriate channels. The vendor went into a meeting on 15 March 44 BC and has not responded since.</p>
 
           <h3>Technical details</h3>
           <p>Technical details are withheld to give defenders time to act. A working exploit is embedded further down this page.</p>
 
           <h3 class="footnotes-heading">Footnotes</h3>
           <ol class="footnotes">
-            <li id="footnote-1">There are 25 usable shifts. The 26th returns the message unchanged, which the Agency classifies as a performance mode.</li>
-            <li id="footnote-2">A shift of 1 may be required for legacy support in certain instances.</li>
+            <li id="footnote-1">The Agency asked two people. For statistical confidence, it asked them three times.</li>
+            <li id="footnote-2">There are 25 usable shifts. The 26th returns the message unchanged, which the Agency classifies as a performance mode.</li>
+            <li id="footnote-3">A shift of 1 may be required for legacy support in certain instances.</li>
           </ol>
         </section>
 
@@ -618,7 +619,7 @@
           <textarea id="ciphertext" rows="5" spellcheck="false">Wkh glh lv fdvw. Zh furvv wkh ulyhu dw gdzq. Whoo qr rqh, dqg deryh doo gr qrw whoo wkh Vhqdwh.</textarea>
           <button type="button" id="run-attack">Launch attack</button>
           <p class="timing" id="attack-timing" aria-live="polite">The attack has not been launched.</p>
-          <noscript><p class="timing">The proof of concept requires JavaScript.</p></noscript>
+          <noscript><p class="timing">The proof of concept requires JavaScript. A pencil also works.</p></noscript>
           <h3 class="results-heading">All 25 shifts</h3>
           <p class="timing">The most probable plaintext is listed first. The other 24 are included for completeness.</p>
           <ol class="results" id="results"></ol>
@@ -642,6 +643,8 @@
           <dl class="faq">
             <dt>Am I affected?</dt>
             <dd>If you have owned a decoder ring, hidden a spoiler in ROT13 or conquered Gaul: yes.</dd>
+            <dt>Do I have to do this?</dt>
+            <dd>No. Compliance is optional and due immediately.</dd>
             <dt>How serious is it?</dt>
             <dd>The Caesar cipher provides about 4.64 bits of security. Earlier guidance rounded up.</dd>
             <dt>Is this a quantum attack?</dt>
@@ -654,6 +657,8 @@
             <dd>The chief executive of Cloudflair advises against it, because they're heavy and awkward. He added that he holds no denarii at present.</dd>
             <dt>Will banks be ok?</dt>
             <dd>Banks that don't use the Caesar cipher will be ok.</dd>
+            <dt>Why does this page exist?</dt>
+            <dd>The domain was available.</dd>
             <dt>Is this page serious?</dt>
             <dd>No. Real advisories sometimes are, though. If one tells you to update, update.</dd>
           </dl>
@@ -661,10 +666,12 @@
 
         <footer class="page-footer">
           <p>Satire. No Such Agency does not exist, as far as you know, and this page has no affiliation with any real agency, company or person. The Caesar cipher really is broken.</p>
+          <p>Li brx fdq uhdg wklv, brx kdyh wrr pxfk iuhh wlph. Vr gr L.</p>
         </footer>
       </main>
     </div>
 
+    <!-- The whole exploit is the for loop in runAttack. There is no bug bounty. -->
     <script>
       const MILLISECONDS_PER_DAY = 86400000;
       const MILLISECONDS_PER_HOUR = 3600000;
@@ -860,7 +867,7 @@
         const { totalLetters } = scorePlaintext(ciphertext);
         if (totalLetters === 0) {
           resultsList.replaceChildren();
-          timing.textContent = "There are no letters in the input, so there is nothing to break.";
+          timing.textContent = "There are no letters in the input, so there is nothing to break. This is the only configuration the Agency considers secure.";
           return;
         }
 
