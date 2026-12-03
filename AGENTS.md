@@ -29,7 +29,9 @@ actions, and frequently asked questions. It adds a working exploit.
 
 - **The target is the style of the announcements, not their truth.** The page must never
   claim or imply that a real cryptography alarm is false. The real break may be real.
-  The footer and the last question say that real advisories deserve attention. Keep that.
+- **Never call out the joke.** The page does not label itself as satire, and it has no
+  disclaimer and no "is this serious?" question. Both existed and were removed on
+  purpose. Do not add them again.
 - **Thin disguise.** The page uses stand-ins, not real names of present-day agencies,
   companies or persons. No real seals or logos.
   - "No Such Agency" is the agency. Never write its initials.
